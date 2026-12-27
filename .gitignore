@@ -1,0 +1,7 @@
+node_modules/
+dist/
+reports/
+target/
+__pycache__/
+grid.svg
+.DS_Store
