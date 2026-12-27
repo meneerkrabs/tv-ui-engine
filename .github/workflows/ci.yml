@@ -17,5 +17,6 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - run: cargo test --locked
-      - run: cargo run --locked --example grid > grid.svg
+      - run: cargo test --locked --offline
+      - run: cargo test --locked --offline --features webos
+      - run: cargo run --locked --offline --example grid > grid.svg

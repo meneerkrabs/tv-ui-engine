@@ -17,12 +17,29 @@ pub struct Rect {
     pub w: i32,
     pub h: i32,
 }
+
 impl Rect {
-    pub fn new(x: i32, y: i32, w: i32, h: i32) -> Self {
-        Self { x, y, w, h }
+    pub const fn new(x: i32, y: i32, w: i32, h: i32) -> Self {
+        Rect { x, y, w, h }
+    }
+
+    pub fn centered(cx: i32, cy: i32, w: i32, h: i32) -> Self {
+        Rect {
+            x: cx - w / 2,
+            y: cy - h / 2,
+            w,
+            h,
+        }
     }
 }
+
+pub mod event;
+pub mod frame_pacing;
+pub mod frame_work;
 pub mod idle_dim;
+pub mod input;
+pub mod lifecycle;
+pub mod render;
 pub mod search_input;
 
 /// Lay out as many equal tiles as fit, with a minimum width and no outer padding.
