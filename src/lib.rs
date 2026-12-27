@@ -22,6 +22,9 @@ impl Rect {
         Self { x, y, w, h }
     }
 }
+pub mod idle_dim;
+pub mod search_input;
+
 /// Lay out as many equal tiles as fit, with a minimum width and no outer padding.
 pub fn tile(index: u32, width: i32, min_width: i32, height: i32, gap: i32) -> Option<Rect> {
     if min_width <= 0 || width < min_width || height <= 0 || gap < 0 {
